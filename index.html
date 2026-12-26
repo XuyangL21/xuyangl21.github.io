@@ -1,0 +1,529 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>极简展示</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px;scroll-behavior:smooth}
+:root{--bg:#f4f6f8;--paper:white;--txt:#112335;--sub:#506175;--line:#d6dee8;--blue:#1753be;--deep:#081629;--mint:#72f3db;--mono:Consolas,monospace}
+body{margin:0;font:16px/1.75 'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--txt)}
+body.dark{--bg:#081629;--paper:#10233b;--txt:#f3f7fc;--sub:#afc3da;--line:#2a4460;--blue:#84d4ff}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button,select{font:inherit;background:none;border:0;padding:0}button:hover,a:hover,summary:hover{opacity:.78}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ec9b46;outline-offset:3px}
+.wrap{width:min(1160px,88%);margin:auto}header,.hero{background:var(--deep);color:#fff}header{position:sticky;top:0;z-index:10;border-bottom:1px solid #223246}
+.flex,nav,.tools,.logo,.bar,.actions,.tags,.hd{display:flex;align-items:center;gap:16px}.bar,.hd{justify-content:space-between}.bar{height:70px}.logo{font:bold 19px Arial;letter-spacing:-.6px;gap:10px}.logo svg{width:36px}nav{gap:32px;font-size:14px;color:#c8d5e9}nav a:hover{color:var(--mint)}.tools{gap:10px;font-size:14px}.tools button{border:1px solid #425067;border-radius:7px;padding:4px 11px}.tools button:last-child{font-size:21px;line-height:24px;padding:4px 7px}
+.hero{overflow:hidden;background:radial-gradient(ellipse 43% 93% at 73% 50%,#113465,transparent),var(--deep)}.splash{display:grid;grid-template-columns:47% 53%;align-items:center;min-height:490px;padding:36px 0}.label,.num,.chip,.caption,.file{font:600 12px/1.6 var(--mono);letter-spacing:1.35px}.label{color:var(--mint)}.label:before{content:"";display:inline-block;width:25px;border-top:2px solid;vertical-align:middle;margin-right:12px}
+h1,h2,h3,p,figure{margin:0}h1{font:700 clamp(66px,7vw,102px)/1.08 Arial;letter-spacing:-.075em;margin:18px 0 12px}h1 span{color:var(--mint)}.role{font-size:clamp(21px,2vw,28px);font-weight:600}.hero p{color:#c1d0e3;max-width:465px;margin:15px 0 26px}.actions,.tags{flex-wrap:wrap;gap:10px}.btn{padding:10px 19px;border-radius:7px;border:1px solid #566981;font-size:14px;font-weight:600}.prime{background:var(--mint);color:#071f2d;border-color:transparent}.figure{position:relative}.figure svg{width:100%;display:block;overflow:visible}.figure .layer{transition:.35s;cursor:pointer}.figure .layer:hover,.figure .layer:focus{transform:translateY(-6px);outline:none;filter:brightness(1.32)}.figure .layer.active{filter:brightness(1.15)}.figure figcaption{color:#c3d7f4;text-align:center;font-size:13px;min-height:46px}.figure strong{color:var(--mint);font-family:var(--mono)}
+main{padding:52px 0}h2{font-size:32px;line-height:1.3;letter-spacing:-1px}h3{font-size:20px;line-height:1.45}.num,.file{color:var(--blue)}.num{margin-bottom:8px}.hd{align-items:flex-start}.tags span,.chip{border:1px solid var(--line);padding:5px 10px;font:13px var(--mono);border-radius:6px;color:var(--sub)}
+section.case{margin:0 0 66px;scroll-margin-top:18px}.intro{color:var(--sub);margin:14px 0 24px;max-width:830px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden}.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}.metrics div{padding:18px 26px;display:flex;gap:16px;align-items:center;font-size:14px;color:var(--sub)}.metrics div+div{border-left:1px solid var(--line)}.metrics b{font:600 36px Arial;letter-spacing:-1.5px;color:var(--blue)}
+.split{display:grid;grid-template-columns:43% 57%}.story{padding:32px}.story p,.minor p,.note{color:var(--sub);font-size:15px;margin:9px 0 20px}.story p:last-child{margin-bottom:0}.story h3:not(:first-child){margin-top:25px}.story h3{font-size:18px}.story pre{font-size:13px;color:var(--blue);border-left:2px solid;padding-left:14px}
+.lab{background:#0c1d32;color:#edf6ff;padding:30px;min-width:0}.caption{color:var(--mint);margin-bottom:10px}.lab p{font-size:14px;color:#b1c4dc;margin:10px 0 16px}.lab .btn{color:var(--mint);padding:6px 12px;font-size:13px}.switch{display:flex;gap:5px;background:#061323;border-radius:8px;padding:4px;margin:16px 0}.switch button{flex:1;border-radius:6px;font-size:14px;padding:7px 4px;color:#bbcee5}.switch [aria-pressed=true]{background:#235196;color:white}
+.trace{border-top:1px solid #314762;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;font:14px/1.6 var(--mono)}.trace span{color:#9ab0cb}.trace b{color:var(--mint);font-weight:500}.trace .err,.err{color:#ffb891}.log{background:#061323;border-radius:7px;padding:14px;margin:12px 0;color:var(--mint);font:14px/1.7 var(--mono);overflow-wrap:anywhere}.log.err{color:#ffb891}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 var(--mono);margin:12px 0}details{border-top:1px solid var(--line);padding:15px 28px}summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:600}details pre{background:var(--bg);padding:20px;border-radius:8px}details a{text-decoration:underline;color:var(--blue)}.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.matrix button{font:14px/1.6 var(--mono);padding:10px 4px;border-radius:7px;background:#18334f;color:#bcd6f6}.matrix button[aria-pressed=true]{background:var(--mint);color:#082337}.matrix small{display:block}.lab select{background:#16334e;color:white;border-radius:5px;padding:5px 9px}.minor{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:22px 0}.minor article{padding:22px}.minor p{margin-bottom:0}footer{background:var(--deep);color:#e6effd;padding:40px 0}footer p{color:#acbed6;margin-top:8px;font-size:15px}.small{font-size:13px;color:var(--sub)}.mobile{display:none}
+@media(max-width:960px){.wrap{width:92%}nav{gap:15px}.split{grid-template-columns:1fr}.splash{min-height:450px}.hd{flex-wrap:wrap}.metrics div{padding:15px;gap:9px}.metrics b{font-size:28px}.minor{gap:10px}.minor article{padding:16px}.hero p{font-size:15px}}
+@media(max-width:760px){.wrap{width:90%}.splash,.minor{grid-template-columns:1fr}.bar{height:60px}.logo{font-size:17px}.mobile{display:block}nav{display:none}nav.open{display:grid;position:absolute;top:60px;left:0;width:100%;background:var(--deep);padding:16px 5%}.splash{padding:42px 0 12px}.figure{max-width:480px;margin:12px auto 0;width:100%}.figure figcaption{font-size:12px}.story,.lab{padding:21px}.metrics div{display:block;font-size:12px;padding:12px}.metrics b{display:block;font-size:25px}.trace{font-size:12px}.tags{gap:5px}.tags span{font-size:12px}main{padding:35px 0}h1{font-size:clamp(52px,14vw,70px)}h2{font-size:26px}.hd{gap:10px}.btn{padding:9px 13px}.lab .hd{display:block}.lab .hd button{margin-top:9px}.matrix button{font-size:12px}.minor article,details{padding:18px}.tools{gap:5px}.intro{font-size:15px}.story{overflow-wrap:anywhere}section.case{margin-bottom:42px}.label{font-size:11px}.tools button{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.figure .layer{transition:none}}
+#play{scroll-margin-top:0;position:relative;background:#091326;color:#f1f6ff;border:1px solid #263753;border-radius:18px;padding:16px;box-shadow:0 16px 40px #0d204128;--ice:#73f6e3;--muted:#afbed7;font-size:14px}
+#play.wide{margin:0;position:fixed;inset:0;overflow:auto;z-index:30;border:0;border-radius:0;scroll-margin-top:0;padding:16px max(16px,calc((100vw - min(1440px,150vh + 300px))/2))}
+#play.wide .deck{max-width:calc(156vh + 120px);margin:auto}
+body.lock{overflow:hidden}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+#play button,.demoBtn{border:1px solid #354967;padding:7px 12px;font-size:13px;font-weight:600;line-height:1.4;border-radius:7px;color:#dfebff;background:#162641;transition:background .15s}
+#play button:hover,.demoBtn:hover{opacity:1;background:#263c5b}#play button:disabled{opacity:.42;cursor:default}
+#play button[aria-pressed=true],#play .go,.demoBtn.sel{background:#79efdc;color:#061c2a;border-color:#79efdc;font-weight:650}
+#play .go{box-shadow:0 3px 16px #54e3cb22}#play .go:hover{background:#acfced}
+.deckTitle,.rail,.segment,.readout,.tune label,.caseControls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.deckTitle{margin-bottom:14px}.deckTitle strong{font:800 17px Arial;letter-spacing:2px}.deckTitle strong b{color:#7ff4e1}.deckTitle small{color:#b8cae7;font-family:var(--mono);margin-left:9px}.readout{font:14px var(--mono);padding:12px 2px;color:#bfcfe6}.readout b{color:var(--ice)}#screen{width:100%;display:block;aspect-ratio:5/3;outline:none;touch-action:pan-y}
+.stage{overflow:hidden;position:relative;border:1px solid #3a5278;border-radius:11px;background:#040b1b}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(transparent,#02051b66 40%,#06081988 65%,transparent);text-shadow:0 3px 12px #08102f;pointer-events:none}#cover>*{pointer-events:auto}#cover:empty{display:none}
+#cover h3{font:900 clamp(28px,4.5vw,70px)/1.12 Arial,sans-serif;letter-spacing:.06em;color:#f8faff;transform:skew(-9deg);text-shadow:0 3px #7576f8,0 7px 25px #1f0b53}
+#cover p{font-size:clamp(12px,1.2vw,16px);color:#ebf3ff;margin:10px 0 16px;background:#071330a6;padding:2px 10px;border-radius:5px}
+#cover .go{min-width:148px;padding:10px 22px}
+#play .rail{justify-content:flex-start;gap:6px}#play .rail button{padding:6px 12px}
+#play .hint{font-size:13px;line-height:1.65;color:var(--muted);margin-top:10px}
+#play .tune{background:#101f36;border-radius:11px;border:1px solid #293d59;padding:15px;min-width:0}
+.tune h3{font-size:15px;margin:0 0 12px}.segment{flex-wrap:nowrap;background:#060e20;border-radius:7px;padding:3px;gap:2px}#play .segment button{flex:1;border:none;background:none;padding:6px 3px;font-size:13px;color:#c3d4ef}#play .segment button[aria-pressed=true]{color:#9ffdf0;background:#223e59}
+.tune label{font-size:13px;margin-top:12px;color:#d9e4f6}.tune output{color:var(--ice);font:13px var(--mono)}
+.tune input[type=range]{width:100%;accent-color:#76efdb;margin:6px 0 0;display:block;cursor:pointer}.tune select,.lab select{max-width:100%;font-size:13px}.tune select{border:1px solid #415578;background:#081629;color:white;padding:6px 10px;border-radius:7px}.tune input[type=checkbox]{accent-color:#79efd9;width:17px;height:17px}.panelFoot{margin-top:16px;border-top:1px solid #2e405e;padding-top:12px}.panelFoot button{font-size:12px}
+#play .perks{display:flex;gap:8px;justify-content:center;width:96%}#play .perks button{font-size:13px;padding:8px 10px;background:#102846ee;border-color:#85f1dc;color:white}#play .perks button:hover{background:#225287}
+#play .perks b{display:block;color:#79f8df}
+#play .tiny{font-size:12px;padding:4px 9px}.footnote{color:var(--sub);font-size:14px;margin-top:18px}
+.caseControls{margin:14px 0}.lab .demoBtn{font-size:14px}.events{display:grid;gap:8px}.events button{display:flex;gap:16px;align-items:center;text-align:left;padding:12px;background:#142d49;border-radius:9px;border:1px solid #2d4965}.events strong{color:#73ecce;font:600 16px var(--mono)}.events button[aria-pressed=true]{background:#22456a;border-color:#73eed7}.events span{margin-left:auto;color:#b6cae6;font-size:13px}.lab .comment{padding:11px 0;border-bottom:1px solid #334967;font-size:14px}.lab .comment b{margin-right:10px;color:#82c7ee}.lab .prob{height:8px;background:#213951;border-radius:5px;overflow:hidden;margin:-4px 0 10px}.prob i{display:block;background:linear-gradient(90deg,#599df5,#71fae2);height:100%;border-radius:5px;transition:width .3s}.mini{font-size:13px;color:var(--sub);margin:12px 0}.hintBadge{border:1px solid #344b69;color:#a7cfef;padding:3px 8px;border-radius:5px;font:12px var(--mono)}.case .lab{padding:26px}
+@media(max-width:1000px){.deck{grid-template-columns:1fr}#play .tune{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.tune h3{margin:0}.tune #sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;grid-column:1/-1}.panelFoot{grid-column:1/-1}.deckTitle small{display:none}#cover h3{font-size:6vw}}
+@media(max-width:620px){#play,#play.wide{padding:8px}#play{margin:0 -3vw;border-radius:10px}.deckTitle{margin:2px 0 10px}.deckTitle strong{font-size:14px}.readout{font-size:12px}#play .rail button,#play button{font-size:12px;padding:6px 9px}#play .tune{padding:12px;grid-template-columns:1fr}#play .tune h3{display:none}#cover h3{font-size:7.4vw}#cover p{font-size:11px;margin:6px 0}#cover .go{padding:6px 12px;min-width:110px}#play .perks button{font-size:11px;padding:5px}#play .perks{gap:4px}.tune label{font-size:12px;margin-top:6px}.tune #sliders{gap:0 12px}.case .lab{padding:16px}.events button{gap:8px;font-size:13px}.events strong{font-size:14px}.events span{font-size:11px}.deckTitle .rail{gap:3px}.deck{gap:10px}#play .hint{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){#play.wide{padding:3px}#play.wide .deck{grid-template-columns:1fr 220px;max-width:calc(166vh + 60px)}#play.wide .deckTitle{margin-bottom:3px}#play.wide .tune{display:block}}
+</style>
+<body><header></header><div id="home" class="hero"></div><main class="wrap"></main><footer id="about"></footer>
+<script>
+const $=s=>document.querySelector(s)
+let en=false,layer=1,active=0,reader=false,task=0,temp=1
+const t=(a,b)=>en?b:a
+
+function art(){
+let s=`<svg viewBox="0 0 590 404" aria-label="${t('点击分层图查看职责','Explore the layers')}"><defs><pattern id="mesh" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 0L64 32M64 0L0 32" stroke="#649fe3" stroke-opacity=".2" fill="none"/></pattern><radialGradient id="fade"><stop offset=".37" stop-color="white"/><stop offset="1"/></radialGradient><mask id="veil"><rect width="590" height="404" fill="url(#fade)"/></mask></defs><rect width="590" height="404" fill="url(#mesh)" mask="url(#veil)"/>`
+for(let x of [-125,125,0])s+=`<path d="M${275+x} 90v218" stroke="#81f7ff" stroke-dasharray="3 5"/>`
+for(let j of [2,1,0]){
+let y=94+j*102,c=['#94f9ff','#70f7cf','#81acff'][j],b=['#0c6aec','#039da4','#245cdd'][j]
+s+=`<g transform="translate(275 ${y})"><g class="layer" tabindex="0" role="button" aria-label="${['UI','Hasura','PostgreSQL'][j]}" onclick="pick(${j})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${j})}"><defs><linearGradient id="glass${j}" x2="1" y2="1"><stop stop-color="${b}"/><stop offset="1" stop-color="#082459"/></linearGradient></defs><path d="M-158 0L0 77 158 0V15L0 94 -158 15Z" fill="${b}" fill-opacity=".55" stroke="${c}"/><path d="M0 78V94M-158 8L0 87 158 8" stroke="${c}" opacity=".7"/><path d="M-158 0L0 -79 158 0 0 79Z" fill="url(#glass${j})" fill-opacity=".91" stroke="${c}" stroke-width="1.6"/><path d="M-142 0L0 -71 142 0 0 71Z" fill="none" stroke="${c}" opacity=".5"/>`
+for(let k=0;k<5;k++)s+=`<circle cx="${84+k*10}" cy="${44-k*5}" r="2" fill="${c}"/>`
+if(!j){
+s+=`<g transform="matrix(.92 .46 -.92 .46 0 -61)" stroke="${c}"><rect width="134" height="134" rx="9" fill="#0c2865"/><path d="M0 23H134M35 23V134"/><path d="M11 39h14M11 52h14M11 65h14M46 41h38M46 53h72" stroke-width="4"/>`
+for(let i=0;i<3;i++)s+=`<circle cx="${12+i*10}" cy="12" r="3" fill="${c}"/>`
+for(let i=0;i<10;i++)s+=`<rect x="${46+i%5*15}" y="${67+Math.floor(i/5)*27}" width="12" height="22" rx="2" fill="${[1,5,7].includes(i)?c:b}"/>`
+s+='</g>'
+}else if(j===1){
+for(let [x,v] of [[-99,0],[99,0],[0,47],[0,-47],[-50,23],[50,-23]])s+=`<path d="M0 0L${x} ${v}" stroke="${c}" stroke-width="2"/><ellipse cx="${x}" cy="${v}" rx="10" ry="5" fill="${c}"/>`
+s+=`<path d="M-34 0L0 -17 34 0V18L0 35 -34 18Z" fill="#036678" stroke="${c}"/><path d="M-34 0L0 -17 34 0 0 17Z" fill="${c}"/><path d="M0 17v17" stroke="${c}"/>`
+}else for(let x of [-58,0,58])for(let k=0;k<3;k++)s+=`<g transform="translate(${x} ${(x===0?39:7)-k*13})" stroke="${c}"><path d="M-28 0v10a28 12 0 0 0 56 0V0" fill="#093c9d"/><ellipse rx="28" ry="12" fill="#508bea"/><circle cx="16" cy="15" r="1.6" fill="white"/></g>`
+let side=j===1?-1:1
+s+=`<path d="M${side*105} -18l${side*50} -29h${side*92}" fill="none" stroke="${c}"/><circle cx="${side*105}" cy="-18" r="3.5" fill="${c}"/><text x="${side*160}" y="-57" text-anchor="${side===1?'start':'end'}" font-family="Consolas,monospace" font-size="16" fill="${c}">${['01 / UI','02 / HASURA','03 / SQL'][j]}</text></g></g>`
+}
+return s+'</svg>'
+}
+function pick(j){
+layer=j
+document.querySelectorAll('.layer').forEach((el,k)=>{el.classList.toggle('active',j===k);el.setAttribute('aria-pressed',j===k)})
+$('figcaption').innerHTML='<strong>0'+(j+1)+' / </strong>'+t(['界面 · 我实现了账户创建页面。','访问控制 · 我用 Hasura 配置访问权限。','数据层 · 我设计了五张核心表和日程时间戳触发器。'],['UI · I implemented the account creation page.','Access · I configured permissions in Hasura.','Data · I designed five core tables and a schedule timestamp trigger.'])[j]
+}
+function heading(n,meta,title,tags,intro){
+return `<div class="hd"><div><div class="num">${n} &nbsp; / &nbsp; ${meta}</div><h2>${title}</h2></div><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div><p class="intro">${intro}</p>`
+}
+function render(){
+document.documentElement.lang=t('zh-CN','en');document.title=t('极简展示','Minimal Showcase')
+$('header').innerHTML=`<div class="wrap bar"><a class="logo" href="#home"><svg viewBox="0 0 40 36"><path fill="#72f3db" d="M0 2H10L30 34H20ZM22 2H32L23 16L18 8ZM8 20L13 28L9 34H0ZM34 24H40V34H28Z"/></svg>${t('极简展示','Minimal Showcase')}</a><nav>${['care','java','ml','more','about'].map((id,i)=>`<a href="#${id}">${t(['后端项目','Java 开发','机器学习','更多项目','关于我'],['Backend','Java','Machine learning','More','About'])[i]}</a>`).join('')}</nav><div class="tools"><button onclick="translatePage()">${t('EN','中文')}</button><button class="mobile" aria-label="${t('菜单','Menu')}" onclick="$('nav').classList.toggle('open')">☰</button><button aria-label="${t('切换配色','Toggle theme')}" onclick="document.body.classList.toggle('dark')">◐</button></div></div>`
+$('nav').onclick=()=>$('nav').classList.remove('open')
+$('#home').innerHTML=`<div class="wrap splash"><div><div class="label">${t('交互项目','INTERACTIVE PROJECTS')} &nbsp; / &nbsp; 2026</div><h1>Xuyang Li<span>.</span></h1><div class="role">${t('黎旭阳　后端与数据开发','Backend & Data Development')}</div><p>${t('墨尔本大学计算机与软件系统专业在读。<br>我关注多人协作中的数据权限，也喜欢用游戏开发探索实时交互。这里可以试用共享日程，或驾驶一架自己调校的战机。','I study Computing and Software Systems at the University of Melbourne. Explore a shared schedule or tune and pilot a starfighter in my interactive project demos.')}</p><div class="actions"><a href="#care" class="btn prime">${t('体验共享日程','Explore scheduling')}　↓</a><a class="btn" href="#play">${t('试玩星际射击','Play the shooter')}　↘</a></div></div><figure class="figure">${art()}<figcaption></figcaption><div class="label" style="text-align:center;font-size:10px;letter-spacing:1px">${t('点击图层查看我的工作 · 职责示意图','SELECT A LAYER · MY CONTRIBUTIONS')}</div></figure></div>`
+pick(layer)
+$('main').innerHTML=`<section class="case" id="care">${heading('01','COMP30022　·　2026.09 – 11',t('照护计划平台 · 共享日程与访问权限','Care platform · Shared schedules & access'),['PostgreSQL','Hasura','Nhost'],t('团队开发了共享日程、成员档案和在线讨论功能。我参与架构设计，负责后端与数据库开发，也实现了账户创建页面。','Our team built shared schedules, member profiles and discussions. I contributed to architecture, worked on the backend and database, and implemented account creation UI.'))}
+<div class="panel"><div class="metrics">${['5','5','9/9'].map((x,i)=>`<div><b>${x}</b>${t(['我设计的核心业务表','我发起并获合并的 PR','本地通过的 SQL 集成用例'],['Core tables I designed','My PRs merged','SQL integration cases passed locally'])[i]}</div>`).join('')}</div>
+<div class="split"><div class="story"><h3>${t('把档案、成员和日程连起来','Connecting profiles, people and schedules')}</h3><p>${t('我设计了五张核心表，分别存储档案、档案摘要、成员关联、日程和日程访问权限。成员与档案的关系、成员对某条日程的权限分开记录，让共享范围可以按日程划分。','I designed five tables for profiles, profile summaries, member connections, schedules and schedule access. Membership and access to a particular schedule are separate relationships.')}</p>
+<h3>${t('从账户创建到协作','From sign-up to collaboration')}</h3><p>${t('我实现了账户创建页面，在 Hasura 配置访问权限，用 PostgreSQL 触发器记录日程修改时间，还开发了评论和讨论区后端，将交流内容关联到用户、日程和问答记录。','I implemented the account creation page, configured access in Hasura and used a PostgreSQL trigger to timestamp schedule changes. I also worked on comments and discussion posts linked to users, schedules and Q&A records.')}</p>
+<h3>${t('如何验证数据关系','Checking data relationships')}</h3><p>${t('我编写的 9 个 SQL 集成用例覆盖账户创建、组织归属和数据一致性，在本地 Nhost 环境全部通过。','All nine SQL integration cases I wrote for account creation, organization membership and data consistency passed in my local Nhost environment.')}</p>
+</div><div class="lab"><div class="caption">01 / SHARED SCHEDULE</div><h3>${t('周三 · 共享日程','Wednesday · Shared schedule')}</h3><p>${t('选一项日程，调整时间或留言，再切换为只读成员。角色与数据为演示设定，仅保留在本页。','Choose an event, reschedule it or leave a note, then switch to viewer. Roles and data are local examples.')}</p><div id="calendar"></div></div></div></div></section>
+<section id="java" class="case">${heading('02','JAVA GAME　·　2026.05',t('Java 二维射击游戏 · 波次、弹体与碰撞','Java arcade shooter · Waves and collisions'),['Java','BAGEL','OOP'],t('课程项目中，我实现了玩家、敌机与弹体的交互，把敌人波次与碰撞检测拆成独立模块。下面的《星环巡航》用原创画面演示这些机制，另加了可调属性、碰撞箱和关卡升级。','For my coursework I implemented the player, enemies and projectiles, with separate wave and collision modules. Orbit Run demonstrates those mechanics with original artwork, adjustable stats, hitboxes and upgrades.'))}
+<div id="play"></div><p class="footnote">${t('独立网页演示 · JavaScript / Canvas。飞船、关卡、参数面板与首领战为本次新增，未使用课程源码或游戏素材。','Standalone JavaScript / Canvas demo. Ships, levels, tuning controls and boss encounter were made for this showcase. No course source or assets are used.')}</p>
+<div class="minor">${[[t('波次管理','Wave control'),t('上一波清场后进入升级选择。敌机从横向编队过渡到分裂编队，最后挑战会锁定航线的旗舰。','Clear each formation to earn an upgrade. Fight patrols and splitters before facing a flagship that locks onto your lane.')],[t('碰撞检测','Hit detection'),t('打开碰撞箱，切换圆形和矩形判定，分别调节玩家、敌机、弹体。暂停后可逐帧检查两者何时接触。','Show hitboxes, switch between circles and rectangles, and resize each group. Pause and step through contact frame by frame.')],[t('玩家与弹体','Ship and projectiles'),t('机动速度决定躲避空间，射速与伤害决定火力。使用脉冲清除敌弹并短暂无敌，观察冷却后再释放。','Balance movement speed, fire rate and damage. A pulse clears hostile shots and grants brief protection before recharging.')]].map(([h,p])=>`<article class="panel"><h3>${h}</h3><p>${p}</p></article>`).join('')}</div></section>
+<section id="ml" class="case">${heading('03','MACHINE LEARNING　·　2026.05',t('监督学习 · 动物分类与鸟类识别','Supervised learning · Animal and bird classification'),['Python','Kaggle'],t('我参与两项图像分类实验和校内 Kaggle 竞赛，完成了分类代码、预测结果与分析报告的提交。','I participated in two image classification tasks and a classroom Kaggle competition, submitting code, predictions and an analysis report.'))}
+<div class="panel split"><div class="story"><h3>${t('区分 10 类动物','Ten animal categories')}</h3><p>${t('第一项任务使用 CIFAR-10 和 Animals-10。目标是在十个候选类别之间做出判断，例如区分猫和狗。','The first task used CIFAR-10 and Animals-10. Each image had to be assigned to one of ten categories, for example a cat or a dog.')}</p><h3>${t('识别 10 种鸟类','Ten bird species')}</h3><p>${t('第二项任务来自 CUB-200-2011。任务从区分动物大类转为识别相似物种，观察重点也更细，例如喙部轮廓、头部色块和翅膀纹理。','The second task used CUB-200-2011. Distinguishing related species calls for finer visual cues such as beak shape, head markings and wing texture.')}</p><h3>${t('怎样阅读分类输出','Reading the output')}</h3><p>${t('最高分决定预测类别，前两名的概率差能帮助理解模型倾向。调节温度可以改变概率分布，同时保持类别排序。','The highest score selects the prediction. Compare the top two probabilities and change the temperature to see the distribution shift without changing the ranking.')}</p></div>
+<div class="lab"><div class="caption">03 / CLASS PROBABILITIES</div><h3>${t('十分类 · 概率分布','Ten-way classification')}</h3><p>${t('使用两组模拟分数计算 Softmax。标签仅为示意，不运行课程模型，也不代表实验成绩。','Softmax applied to synthetic scores with illustrative labels. This does not run the course model or report its results.')}</p><div id="classify"></div></div></div></section><section id="more"><h2>${t('其他课程实践','Other coursework')}</h2><div class="minor">${[['MySQL',t('充电记录与收入','Charging revenue'),t('用连接和子查询筛选无充电记录的车辆，按车型和年份统计平均充电量，用 IFNULL 处理缺失折扣。','Found vehicles with no charges, grouped averages by model and year, and handled missing discounts with IFNULL.')],['Python / pandas',t('收入与通勤分析','Income and commuting'),t('清洗收入区间并绘制分布，按通勤距离比较总耗时与行驶时间的差值。','Cleaned income ranges, plotted distributions and compared total and driving time by commute distance.')],['C',t('词典与近似匹配','Approximate lookup'),t('实现精确查找和编辑距离匹配，按键归组记录，统计字符串和比特比较次数。','Implemented exact and edit-distance matching, grouped records by key and counted string and bit comparisons.')]].map(([k,h,p])=>`<article class="panel"><div class="num">${k}</div><h3>${h}</h3><p>${p}</p></article>`).join('')}</div><p class="small">${t('项目说明已匿名化。图示和交互演示均不包含团队源码或客户记录。','Anonymized case studies. Diagrams and interactions contain no team source code or client records.')}</p></section>`
+$('footer').innerHTML=`<div class="wrap hd"><div><div class="label">XUYANG LI</div><h3>${t('墨尔本大学 · 计算机与软件系统','University of Melbourne · Computing and Software Systems')}</h3><p>${t('理学学士在读，预计 2027 年底毕业。求职方向为 Java 后端与数据开发。','BSc student, graduating in late 2027 (expected). Interested in Java backend and data development.')}</p><p>${t('寒假实习 · 2027 年 1 月 2–3 日可入职，至 2 月 26 日，每周 5 天。','Available full-time, five days a week, from 2–3 January to 26 February 2027.')}</p></div><a href="#home" class="btn">↑</a></div><div class="wrap" style="margin-top:22px;border-top:1px solid #31435b;padding-top:16px;font-size:13px;color:#b1c4dc">${t('图示与游戏画面由 AI 辅助生成的 SVG 和 Canvas 代码绘制。课程项目仅作经历说明，数据集名称用于标明研究对象。本站未收录原始作业、数据集图片、第三方游戏素材或音乐。','Diagrams and game graphics are drawn with AI-assisted SVG and Canvas code. Coursework and datasets are described for context. No original submissions, dataset images, third-party game assets or music are included.')}</div>`
+calendar();classify();mountGame()
+}
+
+function translatePage(){
+let a=[...document.querySelectorAll('main section,#play,footer')].filter(n=>n.getBoundingClientRect().top<160).pop()
+if(mode==='run')pauseGame()
+en=!en;render()
+if(a)document.getElementById(a.id).scrollIntoView({behavior:'instant'})
+}
+let meetings=[[540,'晨间散步','Morning walk'],[780,'小组阅读','Reading group'],[960,'社区花园','Community garden']].map(([start,zh,eng])=>({start,zh,eng,notes:[],modified:''}))
+const clock=m=>[Math.floor(m/60),m%60].map(n=>String(n).padStart(2,'0')).join(':')
+function calendar(){
+let m=meetings[active]
+$('#calendar').innerHTML=`<div class="switch">${t(['协作成员','只读成员'],['Contributor','Viewer']).map((r,i)=>`<button aria-pressed="${+reader===i}" onclick="reader=!!${i};calendar()">${r}</button>`).join('')}</div><div class="events">${meetings.map((x,i)=>`<button aria-pressed="${active===i}" onclick="active=${i};calendar()"><strong>${clock(x.start)}</strong>${t(x.zh,x.eng)}<span>${x.notes.length} ${t('条留言','notes')}</span></button>`).join('')}</div>
+<div class="caseControls"><b>${t(m.zh,m.eng)}</b>${reader?`<span class="hintBadge">${t('仅可查看','Read only')}</span>`:`<select id="shift" aria-label="${t('调整时间','Reschedule')}" onchange="reschedule(+this.value)">${[-30,0,30,60].map(offset=>{let v=[540,780,960][active]+offset;return `<option value="${v}" ${v===m.start?'selected':''}>${clock(v)}</option>`}).join('')}</select>`}</div>
+<div class="caption">${m.modified?t('更新于 ','Updated ')+m.modified:t('尚未改期','Original time')}</div>
+<div id="notes"></div>${reader?`<p>${t('只读成员可查看时间和留言。','Viewers can read times and notes.')}</p>`:`<div class="caseControls">${t(['我会参加','已确认时间','材料已备齐'],['Count me in','Time confirmed','Materials ready']).map((v,i)=>`<button class="demoBtn" onclick="postNote(${i})">＋ ${v}</button>`).join('')}</div>`}<button class="btn" onclick="resetCalendar()">${t('重置日程','Reset schedule')}</button>`
+$('#notes').innerHTML=m.notes.map(i=>`<div class="comment"><b>${t('协作成员','Contributor')}</b>${t(['我会参加','已确认时间','材料已备齐'],['Count me in','Time confirmed','Materials ready'])[i]}</div>`).join('')
+}
+function reschedule(v){if(reader)return;meetings[active].start=v;meetings[active].modified=new Date().toLocaleTimeString(en?'en-GB':'zh-CN');calendar()}
+function postNote(i){if(!reader&&!meetings[active].notes.includes(i))meetings[active].notes.push(i);calendar()}
+function resetCalendar(){reader=false;active=0;meetings.forEach((m,i)=>{m.start=[540,780,960][i];m.modified='';m.notes=[]});calendar()}
+function classify(){
+$('#classify').innerHTML=`<div class="switch">${t(['动物 · 分数集中','鸟类 · 分数接近'],['Animals · Clear lead','Birds · Close scores']).map((v,i)=>`<button aria-pressed="${i===task}" onclick="task=${i};classify()">${v}</button>`).join('')}</div><div id="dist"></div><label for="temperature">Softmax · T = <output></output></label><input style="width:100%;accent-color:#72f3db" id="temperature" type="range" min="0.4" max="3" step=".1" value="${temp}" oninput="temp=+this.value;probabilities()">`
+probabilities()
+}
+function probabilities(){
+let a=(task?[4.2,4.03,3.7,2,1,.8,.7,.6,.4,.1]:[6.4,3.5,2.9,2.3,1.9,1.4,1,.6,.3,.1]).map(x=>Math.exp(x/temp))
+let sum=a.reduce((x,y)=>x+y),p=a.map(x=>100*x/sum)
+let names=task?t(['鸟种 A','鸟种 B','鸟种 C'],['Species A','Species B','Species C']):t(['猫','狗','马'],['Cat','Dog','Horse'])
+$('#dist').innerHTML=names.concat(t('其余七类合计','Other seven combined')).map((v,i)=>{let x=i===3?p.slice(3).reduce((a,b)=>a+b):p[i];return `<div class="trace">${v}<b>${x.toFixed(1)}%</b></div><div class="prob"><i style="width:${x}%"></i></div>`}).join('')+`<div class="log">${t('预测','Top 1')} · ${names[0]}　${t('领先','Lead')} ${(p[0]-p[1]).toFixed(1)} pp</div>`
+$('#classify output').textContent=temp.toFixed(1)
+}
+
+// Orbit Run. All coordinates use a fixed 900 x 540 world.
+const W=900,H=540,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
+const defaults={speed:350,rate:6,power:2,hp:6,bullet:580,pressure:100,player:100,foe:100,shot:100,offset:0,shape:'circle',boxes:false,auto:true}
+let cfg={...defaults},tab=0,mode='ready',screenNode,ctx,backdrop,heroShip,foes,shots,sparks,score,wave,clockGame=0,lastShot,shield,beam,boost,ring,waveClock,cooldown,banner,combo,kills,damageTaken,simSpeed=1,drag=null,lastStamp=0,acc=0,keys=new Set(),seed=51,visibleGame=true,observer
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
+const groups=[
+[['speed','移动速度','Speed',160,600,10,'px/s'],['rate','每秒射击','Fire rate',2,15,1,'/s'],['power','单发伤害','Damage',1,7,1,''],['hp','机体耐久','Hull',1,12,1,' HP'],['bullet','弹速','Shot velocity',320,900,20,'px/s'],['pressure','敌弹速度','Enemy shot speed',40,180,5,'%']],
+[['player','玩家判定','Player',25,190,5,'%'],['foe','敌机判定','Enemies',40,180,5,'%'],['shot','弹体判定','Projectiles',40,250,5,'%'],['offset','玩家纵向偏移','Player Y offset',-15,15,1,'px']]]
+function mountGame(){
+$('#play').innerHTML=`<div class="deckTitle"><strong><b>◈</b> ORBIT RUN <small>${t('星环巡航','ARCADE')} / CANVAS</small></strong><div class="rail"><button id="wide" onclick="expandGame()">${t('放大游戏','Expand')} ⛶</button><button onclick="restart()">${t('重开','Restart')} ↻</button></div></div>
+<div class="deck"><div><div class="stage"><canvas tabindex="0" width="900" height="540" id="screen" aria-label="${t('星环巡航游戏区域','Orbit Run game area')}"></canvas><div id="cover"></div></div>
+<div class="readout" id="stats"></div><div class="rail"><button id="playPause" class="go" onclick="toggleRun()"></button><button id="pulse" onclick="pulse()"></button><button id="step" onclick="singleStep()">${t('单帧','Step')} ▷|</button><button onclick="slow()" id="slow"></button></div>
+<p class="hint">${t('WASD / 方向键移动，或按住画面拖动。默认自动射击，也可按住空格开火。Shift 释放脉冲，P 暂停，H 显示判定范围。','Move with WASD, arrows or drag. Auto-fire is on by default. Hold Space for manual fire. Shift pulses, P pauses and H shows hitboxes.')}</p></div>
+<aside class="tune"><h3>${t('战机调校','Flight settings')}</h3><div class="segment">${t(['属性','碰撞箱'],['Stats','Hitboxes']).map((x,i)=>`<button onclick="changeTab(${i})">${x}</button>`).join('')}</div><div id="sliders"></div><div class="panelFoot"><div class="rail"><button class="tiny" onclick="preset(0)">${t('默认','Default')}</button><button class="tiny" onclick="preset(1)">${t('速射型','Rapid')}</button><button class="tiny" onclick="preset(2)">${t('重装型','Tank')}</button></div><p class="hint">${t('调节即时生效。预设重置基础属性与判定范围，保留本局升级。','Changes apply live. Presets reset stats and hitboxes while keeping upgrades.')}</p></div></aside></div>`
+screenNode=$('#screen');ctx=screenNode.getContext('2d')
+if(!backdrop)backdrop=landscape()
+if(!heroShip)resetGame()
+observer?.disconnect()
+observer=new IntersectionObserver(entries=>{visibleGame=entries[0].isIntersecting;if(!visibleGame&&mode==='run')pauseGame()})
+observer.observe(screenNode)
+screenNode.onpointerdown=e=>{
+if(mode!=='run')return
+screenNode.focus({preventScroll:true});screenNode.setPointerCapture(e.pointerId);aim(e)
+}
+screenNode.onpointermove=e=>{if(screenNode.hasPointerCapture(e.pointerId)&&mode==='run')aim(e)}
+screenNode.onpointerup=screenNode.onpointercancel=()=>drag=null
+changeTab(tab);overlay();paint()
+}
+function aim(e){
+let r=screenNode.getBoundingClientRect()
+drag={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height-(e.pointerType==='touch'?42:0)}
+}
+function changeTab(i){
+if(i===1&&tab===0)cfg.boxes=true
+tab=i
+paint()
+document.querySelectorAll('.segment button').forEach((el,k)=>el.setAttribute('aria-pressed',i===k))
+$('#sliders').innerHTML=groups[i].map(([k,z,e,lo,hi,step,u])=>`<div><label for="range${k}">${t(z,e)}<output id="val${k}">${cfg[k]} ${u}</output></label><input id="range${k}" type="range" min="${lo}" max="${hi}" step="${step}" value="${cfg[k]}" oninput="tune('${k}',+this.value,'${u}')"></div>`).join('')+(i?`<label>${t('判定形状','Shape')}<select onchange="cfg.shape=this.value;paint();bench()"><option value="circle">${t('圆形','Circle')}</option><option value="box" ${cfg.shape==='box'?'selected':''}>${t('矩形','Box')}</option></select></label><label>${t('显示碰撞箱','Draw hitboxes')}<input type="checkbox" ${cfg.boxes?'checked':''} onchange="cfg.boxes=this.checked;paint()"></label><p class="hint">${t('青色为玩家，橙色为敌机，黄色为弹体。尺寸只改变判定，不缩放贴图。','Cyan = player, orange = enemies, yellow = shots. Resizing changes contact, not artwork.')}</p>`:`<label>${t('自动射击','Auto-fire')}<input type="checkbox" ${cfg.auto?'checked':''} onchange="cfg.auto=this.checked"></label>`)
+if(i===1)setupBench()
+}
+
+let probeX=18,probeY=-9,probeTarget=0
+function bench(){
+let el=$('#bench')
+if(!el)return
+let a=probeTarget?{x:120,y:58,kind:'foe',r:18,type:'drone',max:2,hp:2}:{x:120,y:58,kind:'player',r:13}
+let b={x:120+probeX,y:58+probeY,kind:'shot',r:probeTarget?4:5,hostile:!probeTarget}
+let hit=contact(a,b)
+let saved=ctx
+ctx=el.getContext('2d')
+ctx.fillStyle='#071428';ctx.fillRect(0,0,240,116)
+ctx.fillStyle='#304868'
+for(let i=0;i<=240;i+=10)for(let j=8;j<116;j+=10)ctx.fillRect(i,j,1,1)
+let z=shield;shield=0;sprite(a);shield=z
+ctx.fillStyle='#ffdb86';ctx.beginPath();ctx.ellipse(b.x,b.y,b.hostile?5:3,b.hostile?6:10,0,0,Math.PI*2);ctx.fill()
+drawBounds(a);drawBounds(b);ctx= saved
+$('#probeState').textContent=(hit?t('命中','Hit'):t('未命中','Miss'))+' · Δ '+probeX+', '+probeY
+$('#probeState').style.color=hit?'#ffae81':'#72efdd'
+}
+function setupBench(){
+$('#sliders').insertAdjacentHTML('beforeend',`<div style="grid-column:1/-1;margin-top:10px"><div class="caseControls" style="margin:0 0 7px"><button class="tiny" id="probeToggle" onclick="probeTarget=1-probeTarget;changeTab(1)">${probeTarget?t('切到玩家','Use ship'):t('切到敌机','Use foe')}</button><span class="file" style="letter-spacing:0" id="probeState"></span></div><canvas id="bench" width="240" height="116" style="width:100%;max-width:340px;cursor:crosshair;touch-action:none;border-radius:7px;display:block" tabindex="0" aria-label="${t('拖动测试弹，方向键微调','Drag shot or use arrows')}"></canvas><p class="hint">${t('拖动测试弹，方向键每次移动 1 px。与战斗使用同一判定函数。','Drag the shot or nudge with arrows by 1 px. Uses the same hit test as combat.')}</p></div>`)
+let c=$('#bench')
+const move=e=>{
+let r=c.getBoundingClientRect()
+probeX=clamp(Math.round((e.clientX-r.left)*240/r.width)-120,-115,115)
+probeY=clamp(Math.round((e.clientY-r.top)*116/r.height)-58,-53,53)
+bench()
+}
+c.onpointerdown=e=>{c.focus({preventScroll:true});c.setPointerCapture(e.pointerId);move(e)}
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))move(e)}
+c.onkeydown=e=>{
+if(!e.code.startsWith('Arrow'))return
+e.stopPropagation();e.preventDefault()
+probeX=clamp(probeX+(e.code==='ArrowRight')-(e.code==='ArrowLeft'),-115,115)
+probeY=clamp(probeY+(e.code==='ArrowDown')-(e.code==='ArrowUp'),-53,53)
+bench()
+}
+bench()
+}
+
+function tune(k,v,u){
+if(k==='hp')heroShip.hp=clamp(heroShip.hp+v-cfg.hp,1,v)
+cfg[k]=v;$('#val'+k).textContent=v+' '+u;paint();if(tab===1)bench()
+}
+function preset(n){
+let old=cfg.hp;cfg={...defaults,...[{}, {speed:450,rate:12,power:1,hp:4,player:80},{speed:240,rate:4,power:4,hp:10,player:130}][n],boxes:cfg.boxes}
+heroShip.hp=clamp(heroShip.hp+cfg.hp-old,1,cfg.hp);changeTab(tab);paint()
+}
+function expandGame(){
+let big=$('#play').classList.toggle('wide')
+document.body.classList.toggle('lock',big)
+$('#wide').textContent=(big?t('收起','Collapse'):t('放大游戏','Expand'))+' ⛶'
+if(!big)$('#play').scrollIntoView({behavior:'instant'})
+}
+function resetGame(){
+heroShip={x:450,y:458,hp:cfg.hp,r:13,kind:'player'}
+score=kills=damageTaken=clockGame=cooldown=ring=lastShot=shield=combo=0
+boost={guns:0,power:0,shield:0};seed=51;wave=1;foes=[];shots=[];sparks=[];beam=null;clearInput();spawnWave()
+}
+function spawnWave(){
+waveClock=0;banner=1.45;beam=null;shots=[];foes=[]
+if(wave===5){foes.push(enemy('boss',450,102,0));return}
+let cols=wave===1?5:wave===2?6:7
+for(let row=0;row<(wave===4?3:2);row++)for(let col=0;col<cols;col++){
+let kind=wave>=2&&row===0&&col%2===1?'split':wave>=3&&row===1&&col%2===0?'guard':'drone'
+let x=450+(col-(cols-1)/2)*(cols===5?135:103),y=72+row*62+Math.abs(col-(cols-1)/2)*9
+foes.push(enemy(kind,x,y,col+row*cols))
+}
+}
+function enemy(type,x,y,i){
+let [r,hp]={drone:[18,2],split:[23,4],guard:[22,6],mini:[11,1],boss:[59,125]}[type]
+return {kind:'foe',type,x,y,ox:x,oy:y,i,r,hp,max:hp,fire:1.2+rand()*3,flash:0,age:0}
+}
+function restart(){resetGame();acc=0;mode='run';overlay();alignGame();screenNode.focus({preventScroll:true})}
+function alignGame(){if($('#play').classList.contains('wide'))$('#play').scrollTop=0;else $('#play').scrollIntoView({behavior:'instant'})}
+function clearInput(){keys.clear();drag=null}
+function pauseGame(){if(mode==='run'){mode='pause';clearInput();overlay();paint()}}
+function toggleRun(){
+if(mode==='run')pauseGame()
+else if(mode==='pause'){mode='run';overlay();alignGame();screenNode.focus({preventScroll:true})}
+else if(mode!=='upgrade')restart()
+}
+function slow(){simSpeed=simSpeed===1?.25:1;overlay()}
+function singleStep(){if(mode==='run')pauseGame();if(mode==='pause'){update(1/120);if(mode==='pause')update(1/120);paint()}}
+function pulse(){
+if(mode!=='run'||cooldown>0)return
+shots=shots.filter(b=>!b.hostile)
+shield=1.2;ring=.65;cooldown=6-boost.shield*.7
+}
+function acquire(k){
+if(mode!=='upgrade')return
+boost[k]++;if(k==='shield')heroShip.hp=Math.min(cfg.hp,heroShip.hp+3)
+wave++;spawnWave();heroShip.x=450;heroShip.y=458;shield=1;cooldown=0;mode='run';overlay();screenNode.focus({preventScroll:true})
+}
+function overlay(){
+let paused=mode==='pause',ready=mode==='ready',run=mode==='run',up=mode==='upgrade'
+$('#playPause').textContent=run?t('暂停','Pause'):paused?t('继续','Resume'):up?t('选择升级','Choose upgrade'):ready?t('开始','Start'):t('再来一局','Retry')
+$('#playPause').disabled=up;$('#step').disabled=!(paused||run)
+$('#slow').textContent=simSpeed===1?t('慢放 ×¼','Slow ×¼'):t('恢复 ×1','Normal ×1')
+$('#slow').setAttribute('aria-pressed',simSpeed!==1)
+screenNode.style.touchAction=run?'none':'pan-y'
+let h=ready?'ORBIT RUN':up?t('第 '+wave+' 波完成','WAVE '+wave+' CLEAR'):mode==='won'?t('星环守卫成功','SECTOR CLEAR'):t('战机失联','SHIP DOWN')
+let p=ready?t('五波突围　·　击败旗舰','Five waves · Take down the flagship'):up?t('选择一项本局升级','Choose an upgrade'):t('得分 ','Score ')+score+'　/　'+t('击毁 ','Kills ')+kills
+$('#cover').innerHTML=run||paused?'':`<h3>${h}</h3><p>${p}</p>`+(up?`<div class="perks">${['guns','power','shield'].map((k,i)=>`<button onclick="acquire('${k}')"><b>${t(['侧翼齐射','弹头强化','护盾补给'],['Side guns','Warhead','Shields'])[i]}</b>${t(['额外弹道 +1','单发伤害 +1','耐久 +3 · 冷却缩短'],['+1 shot','+1 damage','Heal 3 · faster pulse'])[i]}</button>`).join('')}</div>`:`<button class="go" onclick="restart()">▶　${ready?t('开始游戏','Start game'):t('再来一局','Play again')}</button>`)
+hud()
+}
+function hud(){
+let html=`<span>${t('波次','Wave')} <b>${wave}/5</b></span><span>HP <b>${heroShip.hp}/${cfg.hp}</b></span><span>${t('得分','Score')} <b>${score}</b></span><span>${t('击毁','Kills')} <b>${kills}</b></span>`
+if($('#stats').innerHTML!==html)$('#stats').innerHTML=html
+let title=t('脉冲','Pulse')+(cooldown>0?' '+cooldown.toFixed(1)+'s':' ✧')
+if($('#pulse').textContent!==title)$('#pulse').textContent=title
+$('#pulse').disabled=mode!=='run'||cooldown>0
+}
+addEventListener('keydown',e=>{
+if(e.key==='Escape'&&$('#play').classList.contains('wide')){pauseGame();expandGame();return}
+if(!['pause','run'].includes(mode)||!visibleGame||e.ctrlKey||e.metaKey||e.altKey)return
+let k=e.code
+if(k==='KeyP'&&!e.repeat){toggleRun();return}
+if(k==='KeyH'&&!e.repeat){cfg.boxes=!cfg.boxes;tab=1;changeTab(1);paint();return}
+if(k.startsWith('Shift')&&!e.repeat)pulse()
+if(!['KeyA','KeyD','KeyS','KeyW','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(k))return
+if(e.target.matches('select,input')&&k.startsWith('Arrow'))return
+if(mode!=='run')return
+e.preventDefault();keys.add(k)
+})
+addEventListener('keyup',e=>keys.delete(e.code))
+addEventListener('blur',pauseGame)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()})
+
+function bounds(o){
+let r=o.r*cfg[o.kind]/100,x=o.x,y=o.y+(o.kind==='player'?cfg.offset:0)
+let w=r,h=r
+if(cfg.shape==='box'){
+if(o.type==='boss'){w*=1.43;h*=.65}
+else if(o.kind==='shot'&&!o.hostile){w*=.57;h*=1.85}
+else if(o.kind==='foe'){h*=.78}
+}
+return {x,y,w,h}
+}
+function contact(a,b){
+let p=bounds(a),q=bounds(b),dx=p.x-q.x,dy=p.y-q.y
+return cfg.shape==='circle'?dx*dx+dy*dy<=(p.w+q.w)**2:Math.abs(dx)<=p.w+q.w&&Math.abs(dy)<=p.h+q.h
+}
+function burst(x,y,c,n){
+for(let i=0;i<n;i++){
+let a=rand()*Math.PI*2,v=35+rand()*210
+sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.2+rand()*.41,c})
+}
+}
+function hurt(){
+if(shield>0)return
+heroShip.hp--;damageTaken++;shield=1.35;burst(heroShip.x,heroShip.y,'#64f4ed',18)
+if(heroShip.hp<=0){mode='lost';clearInput();overlay()}
+}
+function fire(o,vx,vy,bad){
+shots.push({kind:'shot',hostile:bad,x:o.x,y:o.y+(bad?o.r*.7:-20),vx,vy,r:bad?5:4})
+}
+function update(dt){
+let p=heroShip
+waveClock+=dt;clockGame+=dt
+shield=Math.max(0,shield-dt);cooldown=Math.max(0,cooldown-dt);ring=Math.max(0,ring-dt);lastShot-=dt;banner-=dt
+let held=(a,b)=>Number(keys.has(a)||keys.has(b))
+let x=held('KeyD','ArrowRight')-held('KeyA','ArrowLeft'),y=held('KeyS','ArrowDown')-held('KeyW','ArrowUp')
+if(drag){x=drag.x-p.x;y=drag.y-p.y}
+let d=Math.hypot(x,y)||1,s=drag?Math.min(1,cfg.speed*dt/d):cfg.speed*dt/d
+p.x=clamp(p.x+x*s,23,W-23);p.y=clamp(p.y+y*s,48,H-28)
+if((cfg.auto||keys.has('Space')||drag)&&lastShot<=0){
+lastShot=1/cfg.rate;fire(p,0,-cfg.bullet,false)
+for(let i=0;i<boost.guns;i++)fire(p,(i%2?-1:1)*(55+Math.floor(i/2)*52),-cfg.bullet,false)
+}
+for(let o of foes){
+o.age+=dt;o.flash-=dt;o.fire-=dt
+let a=waveClock
+if(o.type==='boss'){
+o.x=450+Math.sin(a*.78)*310;o.y=102+Math.sin(a*1.6)*24
+if(!beam&&a>3&&Math.floor((a-3)/5)>=(o.beams||0)){o.beams=(o.beams||0)+1;beam={x:p.x,life:1.6}}
+}else if(o.type==='mini'){
+o.x=clamp(o.ox+o.dir*(45+48*Math.sin(o.age*2.7)),20,880);o.y=Math.min(300,o.oy+o.age*32)
+}else{
+o.x=o.ox+Math.sin(a*(.85+.12*wave))*60+Math.sin(a*1.6+o.i)*12
+o.y=o.oy+Math.sin(a*2+o.i*.52)*14+Math.sin(a*.64)*22
+}
+if(o.fire<=0){
+let v=121+wave*14,z=Math.atan2(p.x-o.x,Math.max(25,p.y-o.y))
+if(o.type==='boss'){
+for(let k=-3;k<=3;k++)fire(o,Math.sin(z+k*.24)*v,Math.cos(z+k*.24)*v,true)
+o.fire=o.hp<60?.83:1.18
+}else{
+let side=o.type==='guard'?.22:0
+for(let angle of (side?[z-side,z+side]:[z]))fire(o,Math.sin(angle)*v,Math.cos(angle)*v,true)
+o.fire=3.3+rand()*2.9
+}
+}
+if(contact(o,p))hurt()
+if(mode==='lost')return
+}
+if(beam){
+beam.life-=dt
+if(beam.life<.55&&Math.abs(p.x-beam.x)<19+bounds(p).w)hurt()
+if(beam.life<=0)beam=null
+if(mode==='lost')return
+}
+let children=[]
+for(let b of shots){
+let m=b.hostile?cfg.pressure/100:1
+b.x+=b.vx*dt*m;b.y+=b.vy*dt*m
+if(b.hostile){
+if(contact(b,p)){b.dead=true;hurt();if(mode==='lost')return}
+}else{
+for(let o of foes){
+if(o.hp<=0||!contact(b,o))continue
+o.hp-=cfg.power+boost.power;o.flash=.075;b.dead=true
+burst(b.x,b.y,'#99fefa',4)
+if(o.hp<=0){
+kills++;score+=o.type==='boss'?2000:o.type==='guard'?250:o.type==='split'?200:100
+burst(o.x,o.y,'#ffb868',o.type==='boss'?90:19)
+if(o.type==='split')for(let dir of [-1,1])children.push({...enemy('mini',o.x,o.y,0),dir})
+}
+break
+}
+}
+}
+shots=shots.filter(b=>!b.dead&&b.y>-25&&b.y<565&&b.x>-25&&b.x<925)
+foes=foes.filter(o=>o.hp>0).concat(children)
+for(let s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt}
+sparks=sparks.filter(s=>s.t>0)
+if(!foes.length){mode=wave===5?'won':'upgrade';shots=[];beam=null;clearInput();overlay()}
+}
+// Layered scenery is painted once. All game art is local vector and pixel geometry.
+function landscape(){
+let el=document.createElement('canvas');el.width=W;el.height=H
+let c=el.getContext('2d'),z=43,r=()=>((z=(Math.imul(1664525,z)+1013904223)>>>0)/4294967296)
+let g=c.createLinearGradient(0,0,0,H)
+;['#050b28','#151949','#523996','#c860a3','#ff9479','#321a57'].forEach((v,i)=>g.addColorStop([0,.31,.58,.73,.82,1][i],v))
+c.fillStyle=g;c.fillRect(0,0,W,H)
+function glow(x,y,size,col){
+let a=c.createRadialGradient(x,y,0,x,y,size);a.addColorStop(0,col);a.addColorStop(1,'transparent')
+c.fillStyle=a;c.fillRect(x-size,y-size,size*2,size*2)
+}
+glow(235,190,280,'#284fb3a0');glow(587,165,360,'#c552c94d')
+for(let j=0;j<630;j++){
+let x=r()*900,y=r()*400,q=r()
+c.fillStyle='rgba(217,240,255,'+(.22+q*.72)+')';c.fillRect(x,y,q*2,q*2)
+if(j%31===0){glow(x,y,12,'#79dffcaa');c.fillRect(x-4,y,9,1);c.fillRect(x,y-4,1,9)}
+}
+c.save();c.translate(670,170);c.rotate(-.32)
+glow(0,0,198,'#ee71fb9c')
+function belts(start,end){
+for(let j=0;j<26;j++){
+c.beginPath();c.ellipse(0,0,154+j*2.4,31+j*.57,0,start,end)
+c.strokeStyle=['#a19af477','#ffafea88','#ffffeaab','#d470d64d'][j%4];c.lineWidth=j%6===2?2.5:1;c.stroke()
+}}
+belts(Math.PI,2*Math.PI)
+let planet=c.createLinearGradient(0,-115,0,120)
+;['#fff2ac','#f9a686','#e56baa','#8346b5','#493799','#26317b'].forEach((v,i)=>planet.addColorStop(i/5,v))
+c.beginPath();c.arc(0,0,105,0,Math.PI*2);c.fillStyle=planet;c.fill()
+c.save();c.clip()
+for(let j=0;j<78;j++){c.fillStyle=j%2?'#ffd1a720':'#30196820';c.fillRect(-110,r()*222-111,220,1+r()*5)}
+let shade=c.createRadialGradient(34,50,45,26,30,143);shade.addColorStop(0,'#101657ae');shade.addColorStop(.85,'#26135722');shade.addColorStop(1,'#ffdfbeaa')
+c.fillStyle=shade;c.fillRect(-110,-110,220,220);c.restore()
+belts(0,Math.PI);c.restore()
+for(let j=0;j<50;j++){c.fillStyle='#ffcccd22';c.fillRect(r()*W,335+r()*95,10+r()*150,r()*3)}
+for(let k=0;k<4;k++){
+let shades=['#844885','#4a347a','#241e55','#0a1234']
+let edge=0
+for(let x=-80;x<W;){
+let w=30+r()*105,y=413+k*48-(.28+Math.abs(x-450)/530)*r()*129
+c.fillStyle=shades[k];c.beginPath();c.moveTo(x,560);c.lineTo(x,edge||y);c.lineTo(x+w*.6,y);c.lineTo(x+w,y+36);c.lineTo(x+w,560);c.fill()
+c.fillStyle=['#d7749d','#85509b','#48347d','#262755'][k];c.beginPath();c.moveTo(x+w*.6,y);c.lineTo(x+w,y+36);c.lineTo(x+w*.75,y+27);c.lineTo(x+w*.58,y+42);c.fill()
+edge=y+36;x+=w-.5
+}
+}
+for(let x of [21,56,103,832,875]){
+let y=285+r()*155;c.fillStyle='#08102c';c.fillRect(x-5,y,10,H-y);c.fillRect(x-1,y-32,2,35);glow(x,y-32,14,'#ff7dad');c.fillStyle='#ffc2d6';c.fillRect(x-2,y-34,4,4)
+}
+return el
+}
+
+const designs={
+player:['000000010000000','000000131000000','000000131000000','000001343100000','000001343100000','001001353100100','001013353310100','013133555331310','013332454233310','133324454423331','132244131442231','124410121014421','140310000013041','100200000002001'],
+drone:['10000000001','01000000010','01222222210','12333333321','12344544321','02355555320','00233333200','03102120130','31001010013'],
+guard:['00300000300','01210001210','01223332210','11235553211','13354445331','12334543321','01233333210','01322222310','01031113010','10000000001'],
+split:['00000100000','00001210000','01013331010','12334443321','13345554331','02345454320','00235553200','01023332010','10002120001','00000100000'],
+mini:['10001','12321','13531','02320','00100'],
+boss:['00010000000000000001000','00021000000100000012000','10023100001310000132001','21023310013331001332012','32123333334443333332321','23132433345554333423132','12354443455455434445321','01345323455555432354310','00133222345554322233100','00121013234443231012100','00010001223332210001000','00000000121312100000000','00000000010101000000000']
+}
+const inks={player:['#081438','#2188c3','#ecfffc','#5fffe5','#2560ac'],drone:['#190e43','#9e357e','#ff709e','#ffdaaa','#fff4cd'],guard:['#0e1235','#983c28','#ff9255','#fff9be','#fcdc70'],split:['#170e45','#7934c1','#ba81fc','#e6c8ff','#8afff1'],boss:['#130d35','#493189','#ac6af9','#ffb389','#ff5266']}
+function sprite(o){
+let who=o.type||'player',ds=designs[who],k=who==='boss'?7:who==='player'?3:4
+let x=Math.round(o.x-ds[0].length*k/2),y=Math.round(o.y-ds.length*k/2)
+let colors=inks[who]||inks.split
+if(who==='player'){
+ctx.fillStyle='#5cfaff';let h=9+Math.sin(clockGame*50)*4
+for(let d of [-1,1]){ctx.fillRect(o.x+d*12-3,o.y+16,6,h);ctx.fillStyle='#dffcff';ctx.fillRect(o.x+d*12-1,o.y+17,2,h*.65);ctx.fillStyle='#5cfaff'}
+if(shield>0){ctx.beginPath();ctx.arc(o.x,o.y,31,0,Math.PI*2);ctx.strokeStyle='#83ffe8';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#66fffa29';ctx.fill()}
+}
+ds.forEach((row,j)=>{for(let i=0;i<row.length;i++)if(+row[i]){ctx.fillStyle=o.flash>0?'#fff':colors[+row[i]-1];ctx.fillRect(x+i*k,y+j*k,k,k)}})
+if(o.max>2&&o.hp<o.max||who==='boss'){
+let w=who==='boss'?154:36;ctx.fillStyle='#2d1a45';ctx.fillRect(o.x-w/2,y-8,w,4);ctx.fillStyle='#ff987e';ctx.fillRect(o.x-w/2,y-8,w*o.hp/o.max,4)
+}
+}
+function drawBounds(o){
+let {x,y,w,h}=bounds(o)
+let c=o.kind==='player'?'#55ffdf':o.kind==='foe'?'#ff9369':'#fff876'
+ctx.beginPath();if(cfg.shape==='circle')ctx.arc(x,y,w,0,Math.PI*2);else ctx.rect(x-w,y-h,w*2,h*2)
+ctx.lineWidth=1.8;ctx.strokeStyle=c;ctx.fillStyle=c+'38';ctx.fill();ctx.stroke()
+}
+function paint(){
+if(!ctx)return
+ctx.drawImage(backdrop,0,0)
+for(let i=0;i<48;i++){
+let x=(i*113.7)%W,y=(i*79+clockGame*(10+i%7*7))%H
+ctx.fillStyle='#e8fafbb0';ctx.fillRect(x,y,1.5,2+i%3)
+}
+if(beam){
+let x=beam.x
+ctx.fillStyle=beam.life<.55?'#ff5445dd':'#ff54543a';ctx.fillRect(x-19,0,38,H)
+ctx.fillStyle=beam.life<.55?'#fff5c9':'#ff8074';ctx.fillRect(x-19,0,2,H);ctx.fillRect(x+17,0,2,H)
+if(beam.life<.55)ctx.fillRect(x-6,0,12,H)
+}
+for(let o of foes)sprite(o)
+for(let b of shots){
+ctx.fillStyle=b.hostile?'#fa385e':'#25eadf';ctx.beginPath();ctx.ellipse(b.x,b.y,b.hostile?5:3,b.hostile?6:10,0,0,Math.PI*2);ctx.fill()
+ctx.fillStyle=b.hostile?'#fff9a3':'#eeffff';ctx.fillRect(b.x-1.6,b.y-(b.hostile?3:7),3.2,b.hostile?6:14)
+}
+for(let s of sparks){ctx.globalAlpha=Math.min(1,s.t*4);ctx.fillStyle=s.c;ctx.fillRect(s.x,s.y,4,4)}
+ctx.globalAlpha=1
+if(ring>0){ctx.beginPath();ctx.arc(heroShip.x,heroShip.y,(.65-ring)*1130,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='#7af9f3';ctx.stroke()}
+if(mode!=='lost')sprite(heroShip)
+if(cfg.boxes){for(let o of foes)drawBounds(o);for(let b of shots)drawBounds(b);drawBounds(heroShip)}
+ctx.textAlign='center';ctx.font='bold 19px Consolas, monospace'
+if(mode==='pause'||(banner>0&&mode==='run')){
+ctx.fillStyle='#040e26d9';ctx.fillRect(338,6,224,33);ctx.fillStyle='#a0fff4';ctx.fillText(mode==='pause'?t('已暂停　P 继续','PAUSED · P'):wave===5?t('旗舰来袭','FLAGSHIP'):'WAVE  0'+wave,450,29)
+}
+hud()
+}
+function tick(ms){
+let elapsed=Math.min(.08,Math.max(0,(ms-lastStamp)/1000));lastStamp=ms
+if(mode==='run'&&visibleGame){
+acc+=elapsed*simSpeed
+while(acc>=1/120&&mode==='run'){update(1/120);acc-=1/120}
+if(mode!=='run')acc=0
+paint()
+}
+requestAnimationFrame(tick)
+}
+render();requestAnimationFrame(tick)
+if(location.hash==="#play")addEventListener("load",()=>requestAnimationFrame(alignGame))
+</script></body></html>
